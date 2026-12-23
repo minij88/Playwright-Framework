@@ -7,7 +7,7 @@ class JobsListPage {
         this.page = page;
     }
 
-    async VerifyJobsListPage() {
+    async verifyJobsListPage() {
 
         await expect(this.page).toHaveURL(/naukri\.com\/software-testing-jobs-in-noida/i);
         await expect(this.page).toHaveTitle(/Software Testing Jobs/i);

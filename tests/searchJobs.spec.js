@@ -22,6 +22,6 @@ test('Search Jobs in Naukri', async ({ page }) => {
 
     await naukri.verifySearchResults();
 
-    await jobsList.VerifyJobsListPage();
+    await jobsList.verifyJobsListPage();
 
 });
