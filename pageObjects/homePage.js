@@ -1,22 +1,28 @@
 import { expect } from '@playwright/test';
 
+const locators = {
+    input: {
+        jobTitleField: 'input[placeholder*="skills"]',
+        experienceField: 'input[placeholder*="experience"]',
+        locationField: 'input[placeholder*="location"]',
+        },
+
+    button: {
+       findJobsButton: '.qsbSubmit'
+       }
+};
+
 class HomePage {
 
     constructor(page) {
 
         this.page = page;
 
-        this.jobTitleField = page.locator('input[placeholder*="skills"]');
-        this.experienceField = page.locator('input[placeholder*="experience"]');
-        this.locationField = page.locator('input[placeholder*="location"]');
-        this.findJobsButton = page.locator('.qsbSubmit');
+        this.jobTitleField = page.locator(locators.input.jobTitleField);
+        this.experienceField = page.locator(locators.input.experienceField);
+        this.locationField = page.locator(locators.input.locationField);
+        this.findJobsButton = page.locator(locators.button.findJobsButton);
 
-    }
-
-    async openWebsite() {
-
-        await this.page.goto('https://www.naukri.com/', {waitUntil: 'domcontentloaded'});
-        await expect(this.page).toHaveTitle(/Jobs - Recruitment - Job Search/);
     }
 
     async enterJobTitle(jobTitle) {
